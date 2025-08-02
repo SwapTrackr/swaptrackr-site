@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy – SwapTrackr</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* All common styles are included here */
+        :root {
+            --bg-light: #F4F7FA;
+            --bg-white: #FFFFFF;
+            --text-primary: #1A202C;
+            --text-secondary: #5A6474;
+            --accent-blue: #0052FF;
+            --accent-blue-dark: #003ECC;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --font-heading: 'Lexend', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background-color: var(--bg-white); font-family: var(--font-body); color: var(--text-secondary); line-height: 1.7; }
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        h1, h2, h3 { font-family: var(--font-heading); color: var(--text-primary); font-weight: 700; }
+        .highlight-blue { color: var(--accent-blue); }
+        section { padding: 6rem 0; overflow: hidden; }
+        .navbar { background: rgba(244, 247, 250, 0.7); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; }
+        .logo-nav { height: 40px; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .btn-nav { font-family: var(--font-heading); text-decoration: none; color: white; background-color: var(--accent-blue); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; transition: all 0.3s ease; }
+        .btn-nav:hover { background-color: var(--accent-blue-dark); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 82, 255, 0.2); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001;}
+        .hamburger span { height: 3px; width: 25px; background: var(--text-primary); border-radius: 3px; transition: all 0.3s ease; }
+        .mobile-nav { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-light); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; transform: translateY(-100%); transition: transform 0.5s ease-in-out; }
+        .mobile-nav a { font-size: 2rem; font-family: var(--font-heading); text-decoration: none; color: var(--text-primary); }
+        .mobile-nav.active { transform: translateY(0); }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .footer { border-top: 1px solid var(--glass-border); text-align: center; padding: 3rem 0; font-size: 0.9rem; background: white; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+        .footer-links a { text-decoration: none; color: var(--text-secondary); font-weight: 500; }
+        .footer-links a:hover { color: var(--text-primary); }
+        
+        /* Privacy Policy Page Specific Styles */
+        .privacy-section h2 { text-align: center; font-size: 2.8rem; margin-bottom: 1rem; }
+        .privacy-content { max-width: 800px; margin: 2rem auto 0 auto; text-align: left; }
+        .privacy-content h3 { margin-top: 2.5rem; margin-bottom: 1rem; font-size: 1.5rem; border-bottom: 2px solid var(--accent-blue); padding-bottom: 0.5rem; }
+        .privacy-content p, .privacy-content ul { margin-bottom: 1.5rem; }
+        .privacy-content ul { list-style-position: inside; padding-left: 1rem; }
+        .privacy-content li { margin-bottom: 0.5rem; }
+        .privacy-content a { color: var(--accent-blue); text-decoration: none; }
+        .privacy-content a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html"><img src="ic_app_logo.png" alt="SwapTrackr Logo" class="logo-nav" /></a>
+            <div class="nav-links">
+                <a href="index.html#features">Features</a>
+                <a href="index.html#testimonials">Reviews</a>
+                <a href="index.html#pricing">Pricing</a>
+                <a href="index.html#faq">FAQs</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="nav-actions">
+                 <a href="https://wa.me/919868646366" target="_blank" class="btn-nav">Get Started</a>
+                 <div class="hamburger">
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                 </div>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#testimonials">Reviews</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">FAQs</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="https://wa.me/919868646366" target="_blank" class="btn-primary">Get Started</a>
+    </div>
+
+    <section class="privacy-section">
+        <div class="container" data-aos="fade-up">
+            <h2>Privacy Policy</h2>
+            <div class="privacy-content">
+                <p><strong>Last Updated: 01 August 2025</strong></p>
+                <p>Inayat Enterprises ("we," "our," or "us") is committed to protecting your privacy. We operate the SwapTrackr mobile application (the "Service") and this Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application. Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the application.</p>
+                
+                <h3>1. Information We Collect</h3>
+                <p>We collect information that you provide directly to us, information that is collected automatically, and information from third parties. The data we collect is essential for providing and improving our Service.</p>
+                <ul>
+                    <li><strong>Personal Identification Information:</strong> When you register for an account, we collect your name and phone number for authentication and communication purposes. You may also voluntarily provide business details such as your company name and address, which are used for personalizing your experience and for features like PDF generation.</li>
+                    <li><strong>Customer Data You Provide:</strong> As a core function of the app, you will enter data about your own customers. This includes their names, phone numbers, and optionally, images of their KYC documents (like Aadhaar and PAN cards) and digital signatures. This data is considered yours, and we act as a data processor for this information.</li>
+                    <li><strong>Transactional Data:</strong> We store all financial transaction data you record within the app. This includes swap amounts, MDR rates, calculated profits, card details (strictly limited to the bank name and the last 4 digits for identification), and transaction timestamps.</li>
+                </ul>
+
+                <h3>2. How We Use Your Information</h3>
+                <p>Having accurate information permits us to provide you with a smooth, efficient, and customized experience. Specifically, we use information collected about you via the Application to:</p>
+                <ul>
+                    <li>Create and manage your account.</li>
+                    <li>Provide the core functionalities of the app, such as tracking swaps, managing customers and cards, and calculating profits.</li>
+                    <li>Generate reports and consent forms as requested by you.</li>
+                    <li>Communicate with you regarding your account, support requests, or important updates to the Service.</li>
+                    <li>Monitor and analyze usage and trends to improve your experience with the Application.</li>
+                    <li>Prevent fraudulent transactions, monitor against theft, and protect against criminal activity.</li>
+                </ul>
+
+                <h3>3. Data Security and Storage</h3>
+                <p>We use administrative, technical, and physical security measures to help protect your personal information. Your trust is paramount, and we have implemented robust measures to ensure your data's integrity and confidentiality.</p>
+                <ul>
+                    <li><strong>Cloud Infrastructure:</strong> All your data is stored on Google Firebase, a world-class secure cloud platform that uses multiple layers of security to protect customer data.</li>
+                    <li><strong>Encryption:</strong> All data transmitted between your device and our servers is encrypted using Transport Layer Security (TLS). Data at rest on our servers is also encrypted.</li>
+                    <li><strong>Access Control:</strong> Your account is protected by phone number-based OTP authentication. We have strict internal policies to ensure that no employee can access your personal or your customers' data unless required for a specific support request initiated by you.</li>
+                </ul>
+
+                <h3>4. Data Sharing and Disclosure</h3>
+                <p>We are committed to the principle that your data belongs to you. We do not and will not sell, rent, or trade your personal information to any third parties for their marketing purposes.</p>
+                <p>We may disclose information we have collected about you in certain situations:</p>
+                <ul>
+                    <li><strong>By Law or to Protect Rights:</strong> If we believe the release of information about you is necessary to respond to legal process, to investigate or remedy potential violations of our policies, or to protect the rights, property, and safety of others, we may share your information as permitted or required by any applicable law, rule, or regulation.</li>
+                    <li><strong>Third-Party Service Providers:</strong> We may share your information with third parties that perform services for us or on our behalf, such as cloud hosting (Google Firebase). These service providers are contractually obligated to protect your data and are not permitted to use it for their own purposes.</li>
+                </ul>
+
+                <h3>5. Your Rights and Choices</h3>
+                <p>You have full control over the data you enter into SwapTrackr.</p>
+                <ul>
+                    <li><strong>Access and Update:</strong> You can review and change the information in your account or your customers' profiles at any time by logging into the application.</li>
+                    <li><strong>Data Deletion:</strong> You can delete individual customer profiles, cards, or transactions at any time. If you wish to permanently delete your entire account and all associated data, please contact our support team. We will process your request in a timely manner.</li>
+                </ul>
+
+                <h3>6. Changes to This Privacy Policy</h3>
+                <p>We may update this Privacy Policy from time to time in order to reflect, for example, changes to our practices or for other operational, legal, or regulatory reasons. We will notify you of any significant changes by sending a notification within the app or by other means of contact you have provided.</p>
+
+                <h3>7. Contact Us</h3>
+                <p>If you have questions or comments about this Privacy Policy, please contact our privacy team at: <a href="mailto:info@swaptrackr.com">info@swaptrackr.com</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+         <div class="container">
+            <p>© 2025 SwapTrackr by Inayat Enterprises. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({ duration: 800, once: true, offset: 50 });
+
+            const hamburger = document.querySelector('.hamburger');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const navLinks = document.querySelectorAll('.mobile-nav a');
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                     hamburger.classList.remove('active');
+                     mobileNav.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

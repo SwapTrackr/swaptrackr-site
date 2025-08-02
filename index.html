@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwapTrackr – Max Level Business Automation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-light: #F4F7FA;
+            --bg-white: #FFFFFF;
+            --text-primary: #1A202C;
+            --text-secondary: #5A6474;
+            --accent-blue: #0052FF;
+            --accent-blue-dark: #003ECC;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --font-heading: 'Lexend', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --star-color: #FFC107;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); font-family: var(--font-body); color: var(--text-secondary); line-height: 1.7; }
+        
+        /* === CUSTOM CURSOR (FIXED) === */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            transition: all 0.1s ease;
+            z-index: 9999;
+            display: none; /* Hide by default, show via media query */
+        }
+        @media (min-width: 1024px) {
+            body { cursor: none; }
+            .custom-cursor { display: block; }
+            body:hover .custom-cursor {
+                transform: scale(1.5) translate(-33%, -33%);
+                background-color: rgba(0, 82, 255, 0.2);
+            }
+        }
+        
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        h1, h2, h3 { font-family: var(--font-heading); color: var(--text-primary); font-weight: 700; }
+        .highlight-blue { color: var(--accent-blue); }
+        section { padding: 6rem 0; overflow: hidden; }
+        .section-subtitle { font-size: 1.1rem; margin-bottom: 4rem; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center; }
+        .navbar { background: rgba(244, 247, 250, 0.7); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; }
+        .logo-nav { height: 40px; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .btn-nav { font-family: var(--font-heading); text-decoration: none; color: white; background-color: var(--accent-blue); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; transition: all 0.3s ease; white-space: nowrap; }
+        .btn-nav:hover { background-color: var(--accent-blue-dark); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 82, 255, 0.2); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001;}
+        .hamburger span { height: 3px; width: 25px; background: var(--text-primary); border-radius: 3px; transition: all 0.3s ease; }
+        .mobile-nav { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-light); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; transform: translateY(-100%); transition: transform 0.5s ease-in-out; }
+        .mobile-nav a { font-size: 2rem; font-family: var(--font-heading); text-decoration: none; color: var(--text-primary); }
+        .mobile-nav.active { transform: translateY(0); }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .hero-section { padding: 6rem 0; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
+        .pill { display: inline-block; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--accent-blue); padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1.5rem; font-weight: 800; }
+        .hero-text p { font-size: 1.1rem; max-width: 500px; margin-bottom: 2.5rem; }
+        .btn-primary { font-family: var(--font-heading); text-decoration: none; color: white; background-color: var(--accent-blue); font-size: 1.1rem; padding: 1rem 2rem; border-radius: 12px; font-weight: 700; transition: all 0.3s ease; display: inline-block; white-space: nowrap; }
+        .btn-primary:hover { background-color: var(--accent-blue-dark); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 82, 255, 0.25); }
+        .hero-image-container { display: flex; justify-content: center; align-items: center; }
+        .phone-mockup { width: 100%; max-width: 320px; background: #111; border-radius: 40px; padding: 12px; box-shadow: 0 30px 60px -20px rgba(0, 82, 255, 0.3); }
+        .phone-screen { background: #000; border-radius: 30px; overflow: hidden; }
+        .phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .features-section h2 { text-align: center; font-size: 2.8rem; margin-bottom: 4rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .feature-card { background: var(--bg-white); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 16px; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+        .feature-icon { width: 50px; height: 50px; background-image: linear-gradient(45deg, var(--accent-blue), #5c9aff); border-radius: 12px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; }
+        .feature-icon svg { width: 28px; height: 28px; color: white; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .why-section { background-color: var(--bg-white); }
+        .why-section h2, .faq-section h2, .testimonials-section h2, .privacy-section h2, .contact-section h2 { text-align: center; font-size: 2.8rem; margin-bottom: 1rem; }
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; }
+        .why-card { padding: 2rem; border-radius: 16px; }
+        .why-card h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .why-card ul { list-style: none; }
+        .why-card li { margin-bottom: 1rem; padding-left: 2rem; position: relative; }
+        .why-card li::before { position: absolute; left: 0; font-size: 1.2rem; }
+        .before { background: #FFF0F0; border: 1px solid #FED7D7; }
+        .before h3 { color: #D90429; }
+        .before li::before { content: '✗'; color: #D90429; }
+        .after { background: #F0FFF4; border: 1px solid #C6F6D5; }
+        .after h3 { color: #008000; }
+        .after li::before { content: '✓'; color: #008000; }
+        .testimonials-section { background-color: var(--bg-white); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .testimonial-card { background: var(--bg-light); padding: 2rem; border-radius: 16px; border: 1px solid var(--glass-border); }
+        .testimonial-quote { font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem; position: relative; padding-left: 3rem; }
+        .testimonial-quote::before { content: '“'; font-family: Georgia, serif; font-size: 4rem; color: var(--accent-blue); opacity: 0.2; position: absolute; left: -0.5rem; top: -1.5rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .author-info h4 { font-family: var(--font-heading); color: var(--text-primary); }
+        .author-info p { font-size: 0.9rem; color: var(--text-secondary); }
+        .star-rating { color: var(--star-color); }
+        .screenshots-section { padding: 6rem 0; background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-white) 100%); }
+        .screenshot-gallery-wrapper { margin-top: 4rem; height: 600px; width: 100%; position: relative; perspective: 1200px; }
+        .screenshot-gallery { height: 100%; overflow-x: scroll; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; }
+        .screenshot-gallery::-webkit-scrollbar { display: none; }
+        .screenshot-gallery.grabbing { cursor: grabbing; }
+        .screenshot-track { display: flex; height: 100%; padding: 0 40vw; transform-style: preserve-3d; }
+        .screenshot-item { flex-shrink: 0; width: 300px; height: 100%; padding: 10px 15px; user-select: none; }
+        .screenshot-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); pointer-events: none; transition: transform 0.5s cubic-bezier(0.075, 0.82, 0.165, 1), opacity 0.5s ease; }
+        .screenshot-gallery-wrapper::before, .screenshot-gallery-wrapper::after { content: ''; position: absolute; top: 0; height: 100%; width: 15%; z-index: 2; pointer-events: none; }
+        .screenshot-gallery-wrapper::before { left: 0; background: linear-gradient(to right, var(--bg-white), transparent); }
+        .screenshot-gallery-wrapper::after { right: 0; background: linear-gradient(to left, var(--bg-white), transparent); }
+        .demo-section h2 { text-align: center; margin-bottom: 2rem; }
+        .video-placeholder { max-width: 900px; margin: auto; border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.15); cursor: pointer; }
+        .video-thumbnail { width: 100%; display: block; }
+        .video-placeholder::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 82, 255, 0.2); transition: background 0.3s ease; }
+        .video-placeholder:hover::after { background: rgba(0, 82, 255, 0); }
+        .play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100px; height: 100px; background: rgba(255,255,255,0.8); border-radius: 50%; display: grid; place-items: center; backdrop-filter: blur(5px); transition: all 0.3s ease; }
+        .video-placeholder:hover .play-button { transform: translate(-50%, -50%) scale(1.1); }
+        .play-button svg { width: 40px; fill: var(--accent-blue); }
+        .pricing-section { text-align: center; }
+        .pricing-section h2 { font-size: 2.8rem; margin-bottom: 1rem; }
+        .billing-toggle-wrapper { display: inline-flex; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 0.5rem; margin-bottom: 2rem; }
+        .billing-toggle-btn { background: transparent; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; position: relative; }
+        .billing-toggle-btn.active { background: white; color: var(--accent-blue); box-shadow: 0 4px 15px rgba(0, 82, 255, 0.1); }
+        .save-badge { background-color: #E6F0FF; color: var(--accent-blue); font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 6px; margin-left: 0.5rem; }
+        .free-trial-banner { background-image: linear-gradient(45deg, #e0c3fc 0%, #8ec5fc 100%); color: var(--text-primary); padding: 1rem; border-radius: 12px; font-weight: 600; margin-bottom: 4rem; display: inline-block; }
+        .free-trial-banner .pro-text { color: #8a2be2; }
+        .free-trial-banner .free-text { color: #008000; }
+        .star-icon { display: inline-block; animation: sparkle 1.5s infinite; }
+        @keyframes sparkle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3) rotate(15deg); } }
+        .pricing-table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: flex-start; text-align: left; }
+        .pricing-card { background: white; border: 1px solid #E2E8F0; padding: 2.5rem 2rem; border-radius: 16px; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; height: 100%; }
+        .pricing-card.highlighted { transform: scale(1.05); border: 2px solid var(--accent-blue); box-shadow: 0 10px 40px rgba(0, 82, 255, 0.2); position: relative; overflow: hidden; }
+        .highlight-label { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background-color: var(--accent-blue); color: white; padding: 0.4rem 2rem; font-size: 0.9rem; font-weight: 700; width: 100%; text-align: center; }
+        .pricing-card h3 { font-size: 1.8rem; text-align: center; }
+        .price-container { text-align: center; margin: 1rem 0; }
+        .price { font-size: 3.5rem; font-family: var(--font-heading); color: var(--text-primary); font-weight: 800; display: flex; align-items: baseline; justify-content: center; }
+        .price span.price-period { font-size: 1rem; color: var(--text-secondary); font-weight: 400; margin-left: 0.5rem; }
+        .price-billed-annually { display: none; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); margin-top: -0.5rem; }
+        .pricing-card ul { list-style: none; margin: 2rem 0; flex-grow: 1; }
+        .pricing-card li { margin-bottom: 0.8rem; padding-left: 1.75rem; position: relative; }
+        .pricing-card li::before { position: absolute; left: 0; font-weight: bold; font-size: 1.2rem; top: -2px; }
+        .pricing-card li.enabled::before { content: '✓'; color: #008000; }
+        .pricing-card li.disabled::before { content: '✗'; color: #D90429; }
+        .btn-secondary { display: block; width: 100%; text-align: center; text-decoration: none; background: white; border: 1px solid #E2E8F0; color: var(--text-primary); padding: 0.8rem; border-radius: 8px; font-weight: 600; transition: all 0.3s ease; margin-top: auto; white-space: nowrap; }
+        .btn-secondary:hover { background-color: #F8F9FA; border-color: #CBD5E0; }
+        .pricing-card .btn-primary { margin-top: auto; display: block; width: 100%; text-align: center;}
+        .faq-accordion { max-width: 800px; margin: auto; }
+        .faq-item { border-bottom: 1px solid #E2E8F0; }
+        .faq-question { width: 100%; background: none; border: none; text-align: left; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 1.2rem; font-family: var(--font-heading); color: var(--text-primary); }
+        .faq-icon { font-size: 1.5rem; transition: transform 0.3s ease; font-weight: 300; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+        .faq-answer p { padding-bottom: 1.5rem; line-height: 1.8; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .footer { border-top: 1px solid var(--glass-border); text-align: center; padding: 3rem 0; font-size: 0.9rem; background: white; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+        .footer-links a { text-decoration: none; color: var(--text-secondary); font-weight: 500; }
+        .footer-links a:hover { color: var(--text-primary); }
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-text { text-align: center; }
+            .hero-image-container { max-width: 350px; margin: auto; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .pricing-table { grid-template-columns: 1fr; }
+            .pricing-card { max-width: 450px; margin: 1rem auto; }
+            .pricing-card.highlighted { transform: scale(1); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .why-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .section-subtitle { max-width: 100%; }
+            .features-grid-container { overflow-x: auto; padding-bottom: 1.5rem; scrollbar-width: none; }
+            .features-grid-container::-webkit-scrollbar { display: none; }
+            .features-grid { grid-template-columns: none; display: flex; width: max-content; gap: 1rem; }
+            .feature-card { flex: 0 0 80vw; max-width: 320px; }
+            .billing-toggle-wrapper { display: flex; width: 100%; }
+            .billing-toggle-btn { flex: 1; padding: 0.75rem 0.5rem; }
+            .pricing-scroller { overflow-x: auto; padding-bottom: 1.5rem; scrollbar-width: none; }
+            .pricing-scroller::-webkit-scrollbar { display: none; }
+            .pricing-table { display: flex; width: max-content; gap: 1rem; padding: 1rem; }
+            .pricing-card { flex: 0 0 85vw; max-width: 350px; }
+            .pricing-card.highlighted { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-cursor"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html"><img src="ic_app_logo.png" alt="SwapTrackr Logo" class="logo-nav" /></a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQs</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="nav-actions">
+                 <a href="https://wa.me/919868646366" target="_blank" class="btn-nav">Get Started</a>
+                 <div class="hamburger">
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                 </div>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="#features">Features</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQs</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="https://wa.me/919868646366" target="_blank" class="btn-primary">Get Started</a>
+    </div>
+
+    <header class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-text" data-aos="fade-right">
+                <div class="pill">The #1 Platform for Credit Card Swap Agents</div>
+                <h1>Automate Your Swaps. <br><span class="highlight-blue">Maximize Your Profits.</span></h1>
+                <p>SwapTrackr is the all-in-one platform for serious agents to automate their credit card swapping business. Calculate MDR, manage customers, and scale your operations effortlessly.</p>
+                <a href="#pricing" class="btn-primary">View Pricing</a>
+            </div>
+            <div class="hero-image-container" data-aos="zoom-in-up">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <img src="Screen1.png" onerror="this.onerror=null;this.src='https://placehold.co/400x800/000000/ffffff?text=App+Screen';" alt="App dashboard screenshot">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Your Business, <span class="highlight-blue">Supercharged.</span></h2>
+            <div class="features-grid-container">
+                <div class="features-grid">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25v-.008zm2.25-4.5h.008v.008H10.5v-.008zm0 2.25h.008v.008H10.5v-.008zm0 2.25h.008v.008H10.5v-.008zm0 2.25h.008v.008H10.5v-.008zm2.25-4.5h.008v.008H12.75v-.008zm0 2.25h.008v.008H12.75v-.008zm0 2.25h.008v.008H12.75v-.008zm0 2.25h.008v.008H12.75v-.008zM6 21v-3.091a10.434 10.434 0 01.125-1.574 10.434 10.434 0 011.56-3.855 10.438 10.438 0 013.855-1.56 10.434 10.434 0 011.574-.125H18c1.657 0 3-1.343 3-3V6c0-1.657-1.343-3-3-3H6C4.343 3 3 4.343 3 6v9c0 1.657 1.343 3 3 3h.091z" /></svg></div>
+                        <h3>Real-Time Profits</h3>
+                        <p>Stop guessing your earnings. Instantly see your net profit on every transaction after all costs and charges.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zM6 9.75h3.75m-3.75 3h3.75m-3.75 3h3.75" /></svg></div>
+                        <h3>Customer KYC Option</h3>
+                        <p>Professionally manage your clients by saving their details & KYC documents like Aadhaar and PAN cards securely in one place.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0h18M12 12.75h.008v.008H12v-.008z" /></svg></div>
+                        <h3>Due Date Manager</h3>
+                        <p>Save all customer cards and let the app automatically track their bill status—Pending, Paid, or Overdue. Never miss a due date.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg></div>
+                        <h3>5-Second Transactions</h3>
+                        <p>Record any new swap in under 5 seconds using Quick Swap, whether it's for a saved customer or a direct, one-time transaction.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622V6a11.959 11.959 0 01-2.598-2.251c-.2-.249-.404-.492-.615-.729A11.953 11.953 0 0012 2.75z" /></svg></div>
+                        <h3>Auto Consent Forms</h3>
+                        <p>Protect your business from chargebacks. Generate legal, No-Chargeback Guarantee consent forms as PDFs in one click.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg></div>
+                        <h3>Customer & Card Reports</h3>
+                        <p>Get deep insights into your business. Filter all swaps by customer or card, and export detailed reports to professional PDFs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" class="why-section">
+        <div class="container" data-aos="fade-up">
+            <h2>Tired of the Old Way?</h2>
+            <p class="section-subtitle">See how SwapTrackr completely transforms your workflow.</p>
+            <div class="why-grid">
+                <div class="why-card before">
+                    <h3>Before SwapTrackr</h3>
+                    <ul>
+                        <li>Manual MDR & Profit Calculations</li>
+                        <li>Risk of Human Error</li>
+                        <li>Scattered Records in Diaries</li>
+                        <li>Wasted Time on Admin Work</li>
+                        <li>No Clear View of Your Business</li>
+                    </ul>
+                </div>
+                <div class="why-card after">
+                    <h3>After SwapTrackr</h3>
+                    <ul>
+                        <li>1-Click Automated Calculations</li>
+                        <li>100% Accuracy, Every Time</li>
+                        <li>All Customer Data in One Place</li>
+                        <li>More Time to Find New Customers</li>
+                        <li>Clear, Actionable Reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="testimonials" class="testimonials-section">
+        <div class="container" data-aos="fade-up">
+            <h2>What Our Agents <span class="highlight-blue">Are Saying</span></h2>
+            <p class="section-subtitle">Real results from real business owners across India.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="testimonial-quote">Finally free from diaries! Now all my customer accounts are on my phone. Profit calculation has become incredibly easy.</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Ravi K.</h4>
+                            <p>Delhi</p>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="testimonial-quote">The PDF Consent Form feature is a lifesaver. The fear of chargebacks is completely gone. This app is essential for every agent.</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Priya S.</h4>
+                            <p>Mumbai</p>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <p class="testimonial-quote">I used to spend half my day just remembering due dates. Now, the Due Date Manager handles everything automatically. Best feature!</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Amit Patel</h4>
+                            <p>Ahmedabad</p>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <p class="testimonial-quote">My business has grown 2x since using SwapTrackr. The reports help me understand which customers are most profitable.</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Sunita Rao</h4>
+                            <p>Bangalore</p>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="testimonial-card" data-aos="fade-up" data-aos-delay="500">
+                    <p class="testimonial-quote">The Quick Swap feature is amazing. Even with a queue of customers, I can make 2-3 entries in a minute. Time is money!</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Sandeep G.</h4>
+                            <p>Chandigarh</p>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="testimonial-card" data-aos="fade-up" data-aos-delay="600">
+                    <p class="testimonial-quote">The support team is very helpful. I suggested a feature, and they added it in the next update. Great service!</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Mohammed Irfan</h4>
+                            <p>Hyderabad</p>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="screenshots" class="screenshots-section">
+        <div class="container" data-aos="fade-up">
+            <h2>See it in <span class="highlight-blue">Action.</span></h2>
+            <p class="section-subtitle">A powerful, yet simple interface designed for speed.</p>
+        </div>
+        <div class="screenshot-gallery-wrapper" data-aos="fade-up" data-aos-delay="200">
+            <div class="screenshot-gallery">
+                <div class="screenshot-track">
+                    <div class="screenshot-item"><img src="Screen1.png" onerror="this.onerror=null;this.src='https://placehold.co/300x600/cccccc/ffffff?text=Screen+1';" alt="SwapTrackr Screenshot 1"></div>
+                    <div class="screenshot-item"><img src="Screen2.png" onerror="this.onerror=null;this.src='https://placehold.co/300x600/cccccc/ffffff?text=Screen+2';" alt="SwapTrackr Screenshot 2"></div>
+                    <div class="screenshot-item"><img src="Screen3.png" onerror="this.onerror=null;this.src='https://placehold.co/300x600/cccccc/ffffff?text=Screen+3';" alt="SwapTrackr Screenshot 3"></div>
+                    <div class="screenshot-item"><img src="Screen4.png" onerror="this.onerror=null;this.src='https://placehold.co/300x600/cccccc/ffffff?text=Screen+4';" alt="SwapTrackr Screenshot 4"></div>
+                    <div class="screenshot-item"><img src="Screen5.png" onerror="this.onerror=null;this.src='https://placehold.co/300x600/cccccc/ffffff?text=Screen+5';" alt="SwapTrackr Screenshot 5"></div>
+                    <div class="screenshot-item"><img src="Screen6.png" onerror="this.onerror=null;this.src='https://placehold.co/300x600/cccccc/ffffff?text=Screen+6';" alt="SwapTrackr Screenshot 6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="demo" class="demo-section">
+        <div class="container" data-aos="zoom-in">
+            <h2>Watch The 2-Min Demo</h2>
+            <div class="video-placeholder">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" onerror="this.onerror=null;this.src='https://placehold.co/900x500/cccccc/ffffff?text=Video';" alt="Video thumbnail" class="video-thumbnail">
+                <div class="play-button">
+                    <svg viewBox="0 0 100 100"><polygon points="40,30 70,50 40,70"></polygon></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+        <div class="container" data-aos="fade-up">
+            <h2>Simple Plans for <span class="highlight-blue">Serious Growth.</span></h2>
+            <p class="section-subtitle">Choose the plan that's right for your business growth.</p>
+
+            <div class="billing-toggle-wrapper">
+                <button class="billing-toggle-btn active" data-period="monthly">Monthly</button>
+                <button class="billing-toggle-btn" data-period="yearly">Yearly <span class="save-badge">Save More</span></button>
+                <button class="billing-toggle-btn" data-period="lifetime">Lifetime</button>
+            </div>
+
+            <div class="free-trial-banner">
+                <span class="star-icon">✨</span> Try the <span class="pro-text">PRO</span> plan for the first month, absolutely <span class="free-text">FREE!</span>
+            </div>
+
+            <div class="pricing-scroller">
+                <div class="pricing-table">
+                    <div class="pricing-card" data-monthly="349" data-yearly="3490" data-yearly-monthly="290" data-lifetime="0">
+                        <h3>Basic</h3>
+                        <div class="price-container">
+                            <p class="price">₹<span class="price-value">349</span><span class="price-period">/month</span></p>
+                            <small class="price-billed-annually"></small>
+                        </div>
+                        <ul>
+                            <li class="enabled">Up to 50 Customers</li>
+                            <li class="enabled">Unlimited Swaps & Cards</li>
+                            <li class="enabled">Email Support</li>
+                            <li class="disabled">Card Bill Due Manager</li>
+                            <li class="disabled">Multi-Platform Swaps</li>
+                            <li class="disabled">Detailed PDF Reports</li>
+                            <li class="disabled">Automatic Consent Forms</li>
+                        </ul>
+                        <a href="https://wa.me/919868646366" target="_blank" class="btn-secondary">Choose Basic</a>
+                    </div>
+
+                    <div class="pricing-card" data-monthly="599" data-yearly="5499" data-yearly-monthly="458" data-lifetime="19999">
+                        <h3>Plus</h3>
+                        <div class="price-container">
+                            <p class="price">₹<span class="price-value">599</span><span class="price-period">/month</span></p>
+                            <small class="price-billed-annually"></small>
+                        </div>
+                        <ul>
+                            <li class="enabled">Up to 200 Customers</li>
+                            <li class="enabled">Unlimited Swaps & Cards</li>
+                            <li class="enabled">Priority Support</li>
+                            <li class="enabled">Card Bill Due Manager</li>
+                            <li class="enabled">Multi-Platform Swaps</li>
+                            <li class="disabled">Detailed PDF Reports</li>
+                            <li class="disabled">Automatic Consent Forms</li>
+                        </ul>
+                        <a href="https://wa.me/919868646366" target="_blank" class="btn-secondary">Choose Plus</a>
+                    </div>
+
+                    <div class="pricing-card highlighted" data-monthly="999" data-yearly="8999" data-yearly-monthly="749" data-lifetime="24999">
+                        <div class="highlight-label">Most Popular</div>
+                        <h3>Pro</h3>
+                        <div class="price-container">
+                             <p class="price">₹<span class="price-value">999</span><span class="price-period">/month</span></p>
+                             <small class="price-billed-annually"></small>
+                        </div>
+                        <ul>
+                            <li class="enabled">Unlimited Customers</li>
+                            <li class="enabled">Unlimited Swaps & Cards</li>
+                            <li class="enabled">Dedicated Support</li>
+                            <li class="enabled">Card Bill Due Manager</li>
+                            <li class="enabled">Multi-Platform Swaps</li>
+                            <li class="enabled">Detailed PDF Reports</li>
+                            <li class="enabled">Automatic Consent Forms</li>
+                        </ul>
+                        <a href="https://wa.me/919868646366" target="_blank" class="btn-primary">Choose Pro</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <div class="container" data-aos="fade-up">
+            <h2>Frequently Asked <span class="highlight-blue">Questions</span></h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <button class="faq-question"><span>How does the app help prevent chargebacks?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>SwapTrackr generates a legal 'Consent Form' in PDF for each transaction. This form includes all customer details and a 'No-Chargeback Guarantee' clause, which provides strong protection against fraudulent disputes.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Can I save different MDR rates for various Payment Gateways (PGs)?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>Yes, absolutely! In 'MDR Settings', you can save all your different Payment Gateways and their specific MDR rates. When you record a transaction, you can select from these saved PGs, ensuring your profit calculation is always 100% accurate.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>What's the difference between a Direct Swap and a Saved Customer Swap?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>'Saved Customer Swap' is for your regular clients whose details (KYC, cards) are already saved in the app. 'Direct Swap' (or Card Only Swap) is for new or one-time customers, allowing you to record a transaction by entering only the card details, without creating a full profile.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>How safe is my data, and is it backed up?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>Your data is 100% secure. All information is stored on Google's secure cloud servers with regular automatic backups. We use industry-standard encryption to ensure your data is completely protected.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question"><span>What features are included in the trial version?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>The first-month free trial gives you full access to all features of our 'Pro Plan' without any limitations. This includes Unlimited Customers, PDF Consent Forms, and Detailed Reports.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Can I use this on my computer?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>Currently, SwapTrackr is an Android app designed for the best experience on your phone. We are working on a web version for future release.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+         <div class="container">
+            <p>© 2025 SwapTrackr by Inayat Enterprises. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+            });
+
+            // --- CUSTOM CURSOR (FIXED) ---
+            const cursor = document.querySelector('.custom-cursor');
+            if (window.matchMedia("(min-width: 1024px)").matches) {
+                window.addEventListener('mousemove', e => {
+                    cursor.style.top = e.clientY + 'px';
+                    cursor.style.left = e.clientX + 'px';
+                });
+            }
+
+            // --- MOBILE MENU ---
+            const hamburger = document.querySelector('.hamburger');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const navLinks = document.querySelectorAll('.mobile-nav a');
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                     hamburger.classList.remove('active');
+                     mobileNav.classList.remove('active');
+                });
+            });
+
+            // --- FAQ ACCORDION ---
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.faq-answer').style.maxHeight = 0;
+                    });
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                    }
+                });
+            });
+
+            // --- PRICING TOGGLE LOGIC ---
+            const toggleButtons = document.querySelectorAll('.billing-toggle-btn');
+            const pricingCards = document.querySelectorAll('.pricing-card');
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    toggleButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const period = button.dataset.period;
+                    pricingCards.forEach(card => {
+                        const priceValueEl = card.querySelector('.price-value');
+                        const pricePeriodEl = card.querySelector('.price-period');
+                        const priceBilledAnnuallyEl = card.querySelector('.price-billed-annually');
+                        if (period === 'lifetime') {
+                            if (card.dataset.lifetime && card.dataset.lifetime !== '0') {
+                                card.style.display = 'flex';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        } else {
+                            card.style.display = 'flex';
+                        }
+                        if (period === 'yearly') {
+                            const yearlyPrice = parseFloat(card.dataset.yearly);
+                            const yearlyMonthlyPrice = card.dataset.yearlyMonthly;
+                            if (yearlyPrice && yearlyPrice > 0) {
+                                priceValueEl.textContent = new Intl.NumberFormat('en-IN').format(yearlyMonthlyPrice);
+                                pricePeriodEl.textContent = '/month';
+                                priceBilledAnnuallyEl.textContent = `Billed as ₹${new Intl.NumberFormat('en-IN').format(yearlyPrice)} per year`;
+                                priceBilledAnnuallyEl.style.display = 'block';
+                            }
+                        } else {
+                            const price = card.dataset[period];
+                            if (price && (period !== 'lifetime' || price !== '0')) {
+                                priceValueEl.textContent = new Intl.NumberFormat('en-IN').format(price);
+                                if (period === 'monthly') {
+                                    pricePeriodEl.textContent = '/month';
+                                } else {
+                                    pricePeriodEl.textContent = ' one-time';
+                                }
+                            }
+                            priceBilledAnnuallyEl.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- 3D INTERACTIVE SCREENSHOT SCROLLER (FIXED) ---
+            const gallery = document.querySelector('.screenshot-gallery');
+            const track = document.querySelector('.screenshot-track');
+            const items = document.querySelectorAll('.screenshot-item');
+
+            if (gallery && track && items.length > 0) {
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+
+                const start = (e) => {
+                    isDown = true;
+                    gallery.classList.add('grabbing');
+                    startX = (e.pageX || e.touches[0].pageX) - gallery.offsetLeft;
+                    scrollLeft = gallery.scrollLeft;
+                };
+
+                const end = () => {
+                    isDown = false;
+                    gallery.classList.remove('grabbing');
+                };
+
+                const move = (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = (e.pageX || e.touches[0].pageX) - gallery.offsetLeft;
+                    const walk = (x - startX) * 2.5;
+                    gallery.scrollLeft = scrollLeft - walk;
+                };
+                
+                gallery.addEventListener('mousedown', start);
+                gallery.addEventListener('touchstart', start, { passive: true });
+                gallery.addEventListener('mouseleave', end);
+                gallery.addEventListener('mouseup', end);
+                gallery.addEventListener('touchend', end);
+                gallery.addEventListener('mousemove', move);
+                gallery.addEventListener('touchmove', move, { passive: true });
+
+                const applyTransforms = () => {
+                    const galleryRect = gallery.getBoundingClientRect();
+                    const galleryCenter = galleryRect.left + galleryRect.width / 2;
+
+                    items.forEach(item => {
+                        const itemRect = item.getBoundingClientRect();
+                        const itemCenter = itemRect.left + itemRect.width / 2;
+                        const distanceFromCenter = itemCenter - galleryCenter;
+                        
+                        const rotation = (distanceFromCenter / galleryRect.width) * -45;
+                        const scale = 1 - (Math.abs(distanceFromCenter) / (galleryRect.width * 2));
+                        const opacity = 1 - (Math.abs(distanceFromCenter) / (galleryRect.width / 1.5));
+
+                        item.style.transform = `rotateY(${rotation}deg) scale(${Math.max(0.8, scale)})`;
+                        item.style.opacity = Math.max(0.2, opacity);
+                    });
+                };
+                
+                gallery.addEventListener('scroll', applyTransforms);
+                applyTransforms();
+            }
+        });
+    </script>
+</body>
+</html>
